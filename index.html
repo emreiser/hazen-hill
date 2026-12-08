@@ -96,13 +96,9 @@
   <div class="container info section">
     <h1>Find our flowers</h1>
     <h4>Subscriptions</h4>
-    <p>We offer Lincoln-grown flower CSAs year-round. <br><b>Shares for 2026 are now Live! <br><a href="https://shop.hazen-hill.co/" target=blank>Join or gift a subscription here</a>.</b></p>
+    <p>We offer Lincoln-grown flower CSAs year-round. <br><b>Shares for 2027 are now Live! <br><a href="https://shop.hazen-hill.co/" target=blank>Join or gift a subscription here</a>.</b></p>
     <h4>Special orders & events</h4>
     <p>We love to make custom arrangements and orders. If you  are looking for flowers for an upcoming birthday, anniversary, wedding or any other event, please shoot us a note through the contact form below and we'll chat.</p>
-
-<!--     <h4>Flower Stand</h4>
-    <p>Our flower stand is open weekends 9-4pm for locall-grown bouquets</p>
-    <br> -->
   </div>
 
   <div class="container divider">
@@ -151,8 +147,9 @@
     <div class="container">
       <h1>Contact us</h1>
       <p>For special orders or other inquiries, get in touch!</p>
-      <form target="_blank" action="https://formsubmit.co/emilie.reiser@gmail.com" method="POST">
-        <input type="hidden" name="_url" value="http://www.hazen-hill.co/">
+
+
+      <form id="contact-form" action="https://formspree.io/f/mbgylkjr" method="POST">
         <div class="form-group">
           <div class="form-row">
             <div class="col">
@@ -171,8 +168,59 @@
     </div>
   </div>
 
+  <div id="form-success" hidden
+     role="status"
+     class="text-center py-5">
+    <h2>Thank you for reaching out!</h2>
+    <p>We look forward to connecting with you soon.</p>
+  </div>
+
+  <div id="form-error" hidden role="alert">
+    <p>We're sorry, your message couldn't be submitted.
+       Please try again or
+       <a href="mailto:info@hazen-hill.co">
+         email us directly.
+       </a>
+    </p>
+  </div>
+
   <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
   <script>
+    const form = document.getElementById("contact-form");
+    const success = document.getElementById("form-success");
+    const error = document.getElementById("form-error");
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = "Sending...";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (response.ok) {
+          form.reset();
+          form.hidden = true;
+          success.hidden = false;
+        } else {
+          error.hidden = false;
+        }
+      } catch (err) {
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send";
+      }
+    });
   </script>
 </body>
 </html>
